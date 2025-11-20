@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="AI-Powered Medical Chatbot for Symptom Analysis and Disease Prediction" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      let symptoms = [];
+
+      function getSymptomsData(data) {
+        symptoms = data;
+      }
+      getSymptomsData({{data | tojson }});
+    </script>
+    <title>Meddy - AI Medical Chatbot | Symptom Analysis & Disease Prediction</title>
+  </head>
+
+  <body>
+    <script type="text/javascript"></script>
+    <div class="container app">
+      <div class="row app-one">
+        <div class="conversation">
+          <div class="row heading">
+            <div class="col-sm-2 col-md-1 col-xs-3 heading-avatar">
+              <div class="heading-avatar-icon">
+                <i class="fas fa-robot"></i>
+              </div>
+            </div>
+            <div class="col-sm-9 col-md-10 col-xs-8">
+              <h3 class="heading-title">
+                <i class="fas fa-stethoscope"></i> Meddy - Medical Assistant
+              </h3>
+              <p class="heading-subtitle">AI-Powered Symptom Analysis</p>
+            </div>
+            <div class="col-sm-1 col-xs-1 heading-dot pull-right">
+              <i
+                class="fa fa-ellipsis-v fa-2x pull-right"
+                aria-hidden="true"
+              ></i>
+            </div>
+          </div>
+
+          <div class="row message" id="conversation">
+            <div class="row message-previous">
+              <div class="col-sm-12 previous"></div>
+            </div>
+            <div class="row message-body">
+              <div class="col-sm-12 message-main-receiver">
+                <div class="receiver">
+                  <div class="message-text">
+                    <i class="fas fa-heartbeat"></i> <strong>Welcome!</strong> I'm Meddy, your AI medical assistant. 
+                    <br><br>
+                    I can help analyze your symptoms and provide preliminary disease predictions. 
+                    <br><br>
+                    <strong>How to use:</strong>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                      <li>Describe your symptoms one at a time</li>
+                      <li>I'll recognize and confirm each symptom</li>
+                      <li>When finished, type <strong>"Done"</strong> to get a prediction</li>
+                    </ul>
+                    <em>Note: The more symptoms you provide, the more accurate the prediction will be.</em>
+                    <br><br>
+                    <span style="color: #d32f2f;"><i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This is not a substitute for professional medical advice. Always consult a healthcare professional for serious symptoms.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row reply">
+            <div
+              id="start-over"
+              class="col-sm-1 col-xs-1 reply-emojis text-center"
+            >
+              <i class="fas fa-redo fa-2x"></i>
+            </div>
+            <div class="col-sm-10 col-xs-10 reply-main autocomplete">
+              <div class="symptoms-list-container">
+                <ul id="symptoms-list"></ul>
+              </div>
+              <input id="message-text" class="form-control" type="text" />
+            </div>
+            <div id="send" class="col-sm-1 col-xs-1 reply-send text-center">
+              <i class="fas fa-paper-plane fa-2x" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
+
